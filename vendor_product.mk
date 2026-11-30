@@ -50,7 +50,7 @@ ifneq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
   PRODUCT_PACKAGES += android.hardware.usb-service.qti
 endif
 
-ifeq ($(RO_USB_UVC_ENABLED),false)
+ifneq ($(filter lahaina,$(TARGET_BOARD_PLATFORM)),)
     PRODUCT_VENDOR_PROPERTIES += ro.usb.uvc.enabled=false
 else
     PRODUCT_VENDOR_PROPERTIES += ro.usb.uvc.enabled=true
